@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Adivina el estereotipo — Tecnológico de Estudios Superiores de Jocotitlán</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#ffffff; --accent:#7c3aed; --accent2:#06b6d4; --good:#10b981; --bad:#ef4444;
+  }
+  html,body{height:100%; margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: linear-gradient(180deg,#071032 0%, #071228 60%); color:#06102a;}
+  .wrap{max-width:1000px; margin:26px auto; padding:18px;}
+  .card{background:linear-gradient(180deg,#fff,#fbfdff); border-radius:14px; padding:18px; box-shadow:0 12px 30px rgba(2,6,23,0.45);}
+  header{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px;}
+  .brand{display:flex; gap:12px; align-items:center;}
+  .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:30px;color:white;}
+  h1{margin:0;font-size:20px;color:#071032;}
+  .school{font-weight:700;color:var(--accent2);font-size:13px;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(124,58,237,0.06), rgba(6,182,212,0.03));}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start;}
+  .panel{padding:12px;border-radius:12px;background:linear-gradient(180deg,#fff,#f7fbff);box-shadow:0 6px 18px rgba(11,38,73,0.06);}
+  .cover{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:18px;border-radius:12px;min-height:220px;}
+  .bigphrase{font-size:20px;font-weight:800;color:#071032;}
+  .playbtn{padding:12px 18px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;font-weight:800;cursor:pointer;}
+  .small{font-size:13px;color:#334155;}
+  .question{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;border:1px solid rgba(6,16,36,0.04);background:linear-gradient(180deg,#fff,#fcfeff);margin-bottom:12px;}
+  .svgwrap{width:84px;height:84px;flex:0 0 84px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, rgba(124,58,237,0.04), rgba(6,182,212,0.02));}
+  .qtext{flex:1;}
+  .qtitle{font-weight:700;font-size:16px;margin-bottom:6px;color:#071032;}
+  .options{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;}
+  button.opt{flex:1 1 30%;padding:10px;border-radius:10px;border:2px solid rgba(6,16,36,0.06);background:white;font-weight:800;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease;}
+  button.opt:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(11,38,73,0.06);}
+  button.opt.selected{outline:3px solid rgba(124,58,237,0.14);box-shadow:0 8px 24px rgba(124,58,237,0.08);transform:translateY(-2px);}
+  .controls{display:flex;gap:8px;align-items:center;margin-top:8px;}
+  .btn{padding:10px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700;}
+  .btn.primary{background:linear-gradient(90deg,#06b6d4,#3b82f6);color:white;}
+  .btn.ghost{background:transparent;border:2px solid rgba(6,16,36,0.06);}
+  .progress{font-weight:700;color:#334155;}
+  .footer{margin-top:12px;text-align:center;color:#56607a;font-size:13px;}
+  .resultCard{padding:12px;border-radius:12px;background:linear-gradient(90deg,#f8fffb,#fff7fb);border:1px solid rgba(6,16,36,0.04);margin-top:12px;}
+  .detailBox{margin-top:10px;padding:10px;border-radius:10px;background:white;border:1px solid rgba(6,16,36,0.08);}
+  .correct{color:var(--good);}
+  .incorrect{color:var(--bad);}
+  @media (max-width:920px){ .grid{grid-template-columns:1fr;} .logo{width:54px;height:54px} .svgwrap{width:64px;height:64px} button.opt{flex:1 1 100%;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="mainCard">
+    <header>
+      <div class="brand">
+        <div class="logo">⚧</div>
+        <div>
+          <h1>Adivina el estereotipo</h1>
+          <div class="small">Juego interactivo para retroalimentar el tema de discriminación de género</div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="school">Tecnológico de Estudios Superiores de Jocotitlán</div>
+        <div class="small" style="margin-top:6px">Edición educativa</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="panel cover" id="coverPanel">
+        <div class="bigphrase">¡Bienvenidos! 🙋🏻‍♂</div>
+         <div class="small">Lee cada frase, selecciona una respuesta. Al final pulsa <strong>Ver resultado</strong> para calcular la puntuación. Puedes cambiar tus respuestas antes de finalizar.</div>
+         <div class="small"> <strong>Preguntas: 12</strong></div>
+        <div style="margin-top:14px;display:flex;gap:10px;">
+          <button id="startBtn" class="playbtn">▶️ Empezar juego</button>
+        </div>
+      </div>
+
+      <div class="panel" id="gamePanel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="progress" id="progress">Pregunta <span id="current">0</span> / <span id="total">0</span></div>
+        </div>
+
+        <div id="questionsWrap" style="margin-top:12px;"></div>
+
+        <div class="controls">
+          <button id="finishBtn" class="btn primary" style="display:none;">Ver resultado</button>
+          <button id="nextBtn" class="btn primary">Siguiente</button>
+        </div>
+
+        <div class="footer">Ingenieria en Sistemas Computacionales - IC-0101.</div>
+        <div id="resultArea" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BANK = [
+  {text:"¿Para qué te esfuerzas estudiando si al final vas a sacar lo mismo que los que no se esfuerzan?.", correct:"realidad", explain:"En muchas escuelas pasa que algunos estudiantes sienten frustración porque, aunque se esfuercen, ciertos maestros ponen la misma calificación a todos, o califican por asistencia, participación mínima o “parejo”. Es una experiencia real que alumnos reportan, aunque no sea una regla justa.", svg:`<svg><img src="p1.png" style="width: 150px; height: 100px; object-fit: cover; border-radius: 15px;"></svg>`},
+  {text:"Todos tienen derecho a expresarse sin miedo a burlas.", correct:"idea justa", explain:"Protege la libertad de expresión y reduce el bullying. Es un principio básico para un ambiente sano.", svg:`<svg><img src="2.png" style="width: 150px; height: 100px; object-fit: cover; border-radius: 15px;"></svg>`},
+  {text:"Los equipos deben formarse por habilidades, no por género.", correct:"idea justa", explain:"Promueve la equidad. Es una propuesta correcta porque busca que las decisiones sean objetivas, no basadas en estereotipos.", svg:`<svg><img src="3.jpg" style="width: 100px; height: 100px; object-fit: cover; border-radius: 15px;"></svg>`},
+  {text:"Cuando hay equipos, muchos escogen primero a los hombres para deportes.", correct:"realidad", explain:"En deportes escolares suele haber preferencia automática por hombres, aunque no necesariamente jueguen mejor. Esto está basado en expectativas reales dentro de las escuelas.", svg:`<svg><img src="4.png" style="width: 150px; height: 120px; object-fit: cover; border-radius: 15px;"></svg>`},
+  {text:"Las morras siempre vienen arregladas, por eso llegan tarde.", correct:"estereotipo", explain:"Generaliza a todas las mujeres como “vanidosas” o que tardan por arreglarse. No todas lo hacen ni es exclusivo de mujeres. Es una idea basada en una creencia, no en un hecho.", svg:`<svg><img src="5.png" style="width: 150px; height: 100px; object-fit: cover; border-radius: 15px;"></svg>`},
+  {text:"Si un chavo es callado, empiezan a decirle que es raro o que es gay.", correct:"realidad", explain:"Esto sí pasa en muchas preparatorias: se etiqueta a los hombres callados como “raros” o se cuestiona su orientación por no cumplir estereotipos masculinos. Es un problema social real.", svg:`<svg><img src="6.png" style="width: 150px; height: 100px; object-fit: cover; border-radius: 15px;"></svg>`},
+  {text:"Ese vato es bien mandilón, su novia lo controla.", correct:"estereotipo", explain:"Implica que si un hombre es atento o valora su relación, está “controlado”. Refuerza la idea machista de que un hombre no debe mostrar afecto o consideración.", svg:`<svg><img src="7.png" style="width: 150px; height: 120px; object-fit: cover; border-radius: 15px;"></svg>`},
+  {text:"Los hombres nada más vienen a hacer relajo.", correct:"estereotipo", explain:"Atribuye el mal comportamiento a un género completo. Aunque algunos hagan relajo, no se puede generalizar a todos los hombres.", svg:`<svg><img src="8.png" style="width: 150px; height: 120px; object-fit: cover; border-radius: 15px;"></svg>`},
+  {text:"Niñas, acomoden el salón; hombres, carguen las mesas.", correct:"estereotipo", explain:"Se basa en roles de género tradicionales: mujeres hacen tareas “ligeras” y hombres las “pesadas”. No considera habilidades individuales.", svg:` <svg><img src="9.png" style="width: 150px; height: 120px; object-fit: cover; border-radius: 15px;"></svg>`},
+  {text:"Cállate, tú ni sabes, eres mujer.", correct:"estereotipo", explain:"Asume que una mujer sabe menos por su género. Es discriminación directa y no tiene base real.", svg:` <svg><img src="10.png" style="width: 130px; height: 100px; object-fit: cover; border-radius: 15px;"></svg>`},
+  {text:"Ese vato parece vieja, seguro es gay.", correct:"estereotipo", explain:"Relaciona apariencia o comportamiento con orientación sexual. Es una idea falsa que mezcla machismo y homofobia.", svg:` <svg><img src="11.png" style="width: 150px; height: 100px; object-fit: cover; border-radius: 15px;"></svg>`},
+  {text:"Si un chavo no quiere ligarse a alguien le dicen que es ‘sacado’ o ‘menos hombre’.", correct:"realidad", explain:"Entre grupos de hombres es común presionar para que “liguen” y cuestionar su masculinidad si no quieren. Es un comportamiento real y frecuente.", svg:` <svg><img src="12.png" style="width: 150px; height: 100px; object-fit: cover; border-radius: 15px;"></svg>`},
+];
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+let questions = [];
+let answers = {};
+let currentIndex = 0;
+
+function buildQuestions(){
+  const wrap = document.getElementById("questionsWrap");
+  wrap.innerHTML = "";
+
+  const q = questions[currentIndex];
+
+  const div = document.createElement("div");
+  div.className = "question";
+
+  div.innerHTML = `
+    <div class="svgwrap">${q.svg}</div>
+    <div class="qtext">
+      <div class="qtitle">${currentIndex+1}. ${q.text}</div>
+      <div class="options">
+        <button class="opt" data-val="estereotipo">🟣 Estereotipo</button>
+        <button class="opt" data-val="realidad">🔵 Realidad</button>
+        <button class="opt" data-val="idea justa">🟢 Idea justa</button>
+      </div>
+    </div>
+  `;
+
+  wrap.appendChild(div);
+
+  document.getElementById("total").textContent = questions.length;
+  document.getElementById("current").textContent = currentIndex+1;
+
+  div.querySelector(".options").addEventListener("click", e=>{
+    if(e.target.matches("button.opt")){
+      div.querySelectorAll("button.opt").forEach(b=>b.classList.remove("selected"));
+      e.target.classList.add("selected");
+      answers[currentIndex] = e.target.getAttribute("data-val");
+    }
+  });
+}
+
+document.getElementById("nextBtn").addEventListener("click", ()=>{
+  if(currentIndex < questions.length-1){
+    currentIndex++;
+    buildQuestions();
+    if(currentIndex === questions.length-1){
+      document.getElementById("finishBtn").style.display="inline-block";
+      document.getElementById("nextBtn").style.display="none";
+    }
+  }
+});
+
+function finishGame(){
+  const area = document.getElementById("resultArea");
+  area.innerHTML = `
+    <div class='resultCard'>
+      <h3>Resultado General</h3>
+      <p style='font-size:18px;font-weight:800'></p>
+      <h4>Detalles por pregunta:</h4>
+    </div>
+  `;
+
+  const box = document.createElement("div");
+
+  questions.forEach((q,i)=>{
+    const sel = answers[i] || "Sin responder";
+    const correct = q.correct;
+
+    let html = `<div class='detailBox'><strong>Pregunta ${i+1}:</strong> ${q.text}<br><strong>Ingresado:</strong> ${sel}`;
+
+    if(sel !== correct){
+      html += `<br><strong class='incorrect'>Correcta:</strong> ${correct}`;
+    }
+
+    html += `<br><small>${q.explain}</small></div>`;
+
+    box.innerHTML += html;
+  });
+
+  area.appendChild(box);
+}
+
+document.getElementById("finishBtn").addEventListener("click", finishGame);
+
+document.getElementById("startBtn").addEventListener("click", ()=>{
+  questions = shuffle(BANK.slice());
+  currentIndex=0;
+  answers={};
+  buildQuestions();
+  document.getElementById("gamePanel").style.display="block";
+  document.getElementById("coverPanel").style.display="none";
+});
+</script>
+</body>
+</html>
